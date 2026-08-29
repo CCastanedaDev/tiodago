@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Pre-Clase: El Legado de Spurgeon y la Escuela Dominical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#152844',
+                            900: '#1b365d',
+                            950: '#0f1f38',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f1f38;
+            color: #f1f5f9;
+        }
+        .title-font {
+            font-family: 'Cinzel', serif;
+        }
+        .card-glow {
+            box-shadow: 0 10px 25px -5px rgba(27, 54, 93, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(217, 119, 6, 0.3);
+        }
+        .badge-pulse {
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.85; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-950 text-slate-100 selection:bg-gold-500 selection:text-white">
+
+    <header class="bg-navy-900 border-b border-navy-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-gold-400 font-bold text-xl">
+                    <i class="fa-solid fa-podcast"></i>
+                </div>
+                <div>
+                    <h1 class="title-font text-sm sm:text-base font-bold text-gold-400 tracking-wide leading-tight">Facultad de Teología Reformada</h1>
+                    <p class="text-xs text-slate-300">Módulo 6 • Evaluación Pre-Clase Podcast (Spurgeon 1885)</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="bg-navy-800 px-3 py-1.5 rounded-full border border-slate-700 flex items-center space-x-2">
+                    <i class="fa-solid fa-trophy text-gold-400 text-xs sm:text-sm"></i>
+                    <span id="globalScore" class="font-bold text-sm text-amber-300">0 pts</span>
+                </div>
+                <button id="soundToggle" onclick="toggleAudio()" class="w-9 h-9 rounded-full bg-navy-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 transition">
+                    <i id="soundIcon" class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto w-full px-4 py-6 flex-grow flex flex-col justify-center">
+
+        <div id="startScreen" class="bg-navy-900/90 backdrop-blur rounded-2xl p-6 sm:p-8 border border-slate-700/60 card-glow space-y-6 text-center">
+            <div class="inline-block p-4 rounded-full bg-gold-500/10 border border-gold-500/30 mb-1 badge-pulse">
+                <i class="fa-solid fa-monument text-4xl text-gold-400"></i>
+            </div>
+            
+            <div>
+                <span class="text-xs font-semibold tracking-widest text-gold-400 uppercase bg-gold-500/10 px-3 py-1 rounded-full border border-gold-500/20">
+                    Control de Lectura y Audio Pre-Clase
+                </span>
+                <h2 class="title-font text-2xl sm:text-3xl font-extrabold text-white mt-3">
+                    Desafío Spurgeon: "La Escuela Dominical y las Escrituras"
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mt-2 leading-relaxed">
+                    Pon a prueba tu comprensión del podcast sobre el histórico sermón N° 1866 predicado por Charles Spurgeon el 18 de octubre de 1885 en Londres (basado en 2 Timoteo 3:15).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left pt-2">
+                <div class="p-4 rounded-xl bg-navy-800/80 border border-slate-700 hover:border-gold-500/50 transition">
+                    <div class="text-gold-400 font-bold mb-1 flex items-center space-x-2 text-sm">
+                        <i class="fa-solid fa-kit-medical"></i>
+                        <span>Fase 1</span>
+                    </div>
+                    <div class="text-white font-semibold text-sm">La Analogía del Médico</div>
+                    <div class="text-slate-400 text-xs mt-1">Identifica el remedio probado contra la malaria de falsas doctrinas.</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-navy-800/80 border border-slate-700 hover:border-gold-500/50 transition">
+                    <div class="text-gold-400 font-bold mb-1 flex items-center space-x-2 text-sm">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Fase 2</span>
+                    </div>
+                    <div class="text-white font-semibold text-sm">Filtro de Simplicidad</div>
+                    <div class="text-slate-400 text-xs mt-1">Elimina la superfluidad para conservar el Evangelio puro.</div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-navy-800/80 border border-slate-700 hover:border-gold-500/50 transition">
+                    <div class="text-gold-400 font-bold mb-1 flex items-center space-x-2 text-sm">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Fase 3</span>
+                    </div>
+                    <div class="text-white font-semibold text-sm">Examen de Conceptos</div>
+                    <div class="text-slate-400 text-xs mt-1">Domina los 3 pilares estratégicos y la instrucción desde la niñez.</div>
+                </div>
+            </div>
+
+            <button onclick="startGame()" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-gold-500 to-amber-600 hover:from-gold-600 hover:to-amber-700 text-slate-950 font-bold rounded-xl shadow-lg shadow-gold-500/20 transform hover:-translate-y-0.5 transition flex items-center justify-center space-x-2 mx-auto text-base">
+                <span>Comenzar Desafío Pre-Clase</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div id="gameScreen" class="hidden space-y-5">
+            <!-- Barra de Progreso Superior -->
+            <div class="bg-navy-900 rounded-xl p-3 border border-slate-800 flex items-center justify-between text-xs sm:text-sm">
+                <div class="flex items-center space-x-2">
+                    <span id="stageBadge" class="bg-gold-500/20 text-gold-400 px-2.5 py-1 rounded-md font-bold text-xs border border-gold-500/30">
+                        Fase 1/3
+                    </span>
+                    <span id="stageTitle" class="font-medium text-slate-200">El Remedio del Médico</span>
+                </div>
+                <div>
+                    <span id="questionCounter" class="text-slate-400 font-medium">Pregunta 1 de 6</span>
+                </div>
+            </div>
+
+            <div class="w-full bg-navy-800 h-2 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-gold-500 to-amber-400 h-full w-0 transition-all duration-300"></div>
+            </div>
+
+            <!-- Contenedor Dinámico de Preguntas y Desafíos -->
+            <div id="dynamicContent" class="bg-navy-900/90 rounded-2xl p-5 sm:p-8 border border-slate-700/70 card-glow space-y-6">
+                <!-- Inyección vía JavaScript -->
+            </div>
+
+            <!-- Cuadro de Retroalimentación Teológica -->
+            <div id="feedbackBox" class="hidden rounded-xl p-5 border text-sm space-y-3 transition-all duration-300">
+                <div id="feedbackHeader" class="flex items-center space-x-2 font-bold text-base"></div>
+                <p id="feedbackText" class="text-slate-200 leading-relaxed"></p>
+                <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 bg-navy-800 hover:bg-slate-700 text-white font-semibold rounded-lg border border-slate-600 transition flex items-center space-x-2 float-right mt-2">
+                    <span>Siguiente</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+                <div class="clear-both"></div>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="hidden bg-navy-900/90 rounded-2xl p-6 sm:p-8 border border-slate-700 card-glow text-center space-y-6">
+            <div class="inline-block p-4 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400">
+                <i class="fa-solid fa-certificate text-4xl"></i>
+            </div>
+            
+            <div>
+                <h2 class="title-font text-2xl sm:text-3xl font-bold text-white">¡Pase de Ingreso a Clase 1 Obtenido!</h2>
+                <p class="text-slate-300 text-sm mt-1">Has demostrado dominar los contenidos clave del podcast de preparación sobre Spurgeon (1885).</p>
+            </div>
+
+            <div class="bg-navy-950 p-6 rounded-xl border border-slate-800 max-w-md mx-auto space-y-4 shadow-inner">
+                <div class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Puntuación de Preparación</div>
+                <div id="finalScoreDisplay" class="text-4xl sm:text-5xl font-extrabold text-gold-400">0 pts</div>
+                <div id="accuracyBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-300">
+                    Precisión: 0%
+                </div>
+                <div id="studentNameDisplay" class="text-sm font-semibold text-amber-200 pt-2 border-t border-slate-800/80"></div>
+                <p id="masteryMessage" class="text-xs text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <button onclick="startGame()" class="w-full sm:w-auto px-6 py-3 bg-navy-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Repetir Desafío</span>
+                </button>
+                <button onclick="window.print()" class="w-full sm:w-auto px-6 py-3 bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold rounded-xl transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Imprimir / Guardar Pase</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-navy-950 border-t border-navy-900 py-3 text-center text-xs text-slate-400">
+        <p>Facultad de Teología Reformada • Módulo 6: Escuela Dominical</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Pr. Dagoberto Peñaloza Aravena</p>
+    </footer>
+
+    <script>
+        /* Audio Web Synthesizer para efectos visuales y sonoros */
+        let audioEnabled = true;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (!audioEnabled) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(130, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(420, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.05);
+                }
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (audioEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-xs';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-xs text-rose-400';
+            }
+        }
+
+        let score = 0;
+        let currentQuestionIndex = 0;
+        let correctAnswers = 0;
+
+        const podcastQuestions = [
+            {
+                phase: "Fase 1: Contexto e Histórico",
+                title: "El Escenario Histórico de 1885",
+                question: "¿En qué texto bíblico y en qué contexto histórico basó Charles Spurgeon su sermón N° 1866 ('La Escuela Dominical y las Escrituras')?",
+                options: [
+                    "2 Timoteo 3:15, predicado en Londres en 1885 ante la amenaza de la 'malaria de la falsa doctrina' e ideologías sin fundamento.",
+                    "Mateo 28:19, predicado en Ginebra durante la Reforma Protestante contra la filosofía griega.",
+                    "Deuteronomio 6:7, predicado en Nueva York en 1920 para fomentar talleres de manualidades infantiles."
+                ],
+                correctIndex: 0,
+                feedback: "<strong>¡Correcto!</strong> Spurgeon predicó el 18 de octubre de 1885 en el Tabernáculo Metropolitano de Londres basándose en 2 Timoteo 3:15 ('desde la infancia has conocido las Sagradas Escrituras'). Advirtió sobre una viciada 'malaria de falsa doctrina' que desviaba el oído hacia relatos fantásticos."
+            },
+            {
+                phase: "Fase 1: La Analogía Médica",
+                title: "El Principio del Médico",
+                question: "Según el podcast, si un médico enfrenta una enfermedad epidémica que ya hizo estragos en el pasado, ¿cuál es la actitud correcta según Spurgeon?",
+                options: [
+                    "Diseñar remedios desde cero basados en la última tendencia pedagógica para innovar por ego.",
+                    "Buscar en los archivos qué medicina o remedio antiguo funcionó antes para detener la epidemia.",
+                    "Cambiar el nombre de la enfermedad y entretener a los pacientes para que olviden sus síntomas."
+                ],
+                correctIndex: 1,
+                feedback: "<strong>¡Excelente!</strong> Spurgeon enseñó una lección de 'humildad intelectual y espiritual': en lugar de buscar modas o estrategias complejas, debemos recurrir al remedio probado que funcionó con Pablo: la persistencia en la verdad bíblica."
+            },
+            {
+                phase: "Fase 2: La Ley de la Simplicidad",
+                title: "Simplicidad vs. Superfluidad",
+                question: "En el podcast se explica que en la ciencia y la maquinaria, al perfeccionarse un diseño, siempre se tiende a la simplicidad. ¿Cómo se aplica esto a la enseñanza del Evangelio?",
+                options: [
+                    "Añadiendo retórica compleja, filosofías modernas y espectáculos masivos para atraer al público.",
+                    "Recortando la 'superfluidad' (lo que adorna pero no alimenta) para conservar la eficacia pura de Cristo y la Palabra.",
+                    "Haciendo la clase cada vez más larga y técnica para demostrar erudición superior."
+                ],
+                correctIndex: 1,
+                feedback: "<strong>¡Correcto!</strong> La simplicidad del Evangelio es su mayor fuerza. 'Recortar la superfluidad' significa quitar adornos o teorías no probadas para entregar directamente la Palabra que salva y transforma."
+            },
+            {
+                phase: "Fase 2: Los 3 Pilares Estratégicos",
+                title: "Estrategia para el Futuro",
+                question: "¿Cuáles son los 3 pilares planteados por Spurgeon para defender a la iglesia ante el conflicto y la oscuridad venidera?",
+                options: [
+                    "1) Debatir opiniones de política actual, 2) Hacer videos virales, 3) Crear manualidades de cartón.",
+                    "1) Predicar el Evangelio constantemente, 2) Vivir ese Evangelio con integridad, 3) Instruir a los niños en las Escrituras.",
+                    "1) Construir edificios más grandes, 2) Memorizar datos históricos sin fe, 3) Contratar expertos seculares."
+                ],
+                correctIndex: 1,
+                feedback: "<strong>¡Perfecto!</strong> Los 3 pilares son: 1. Predicar a Cristo a tiempo y fuera de tiempo, 2. Vivir con santidad y coherencia personal, y 3. Instruir a los niños para asegurar un relevo generacional preparado."
+            },
+            {
+                phase: "Fase 3: El Testimonio del Maestro",
+                title: "Persiste en lo que Has Aprendido",
+                question: "¿Qué significa el mandato 'Persiste tú en lo que has aprendido, sabiendo de quién lo has aprendido' (2 Tim. 3:14) según la reflexión del podcast?",
+                options: [
+                    "Que basta con saber mucho contenido aunque la vida del maestro sea una contradicción.",
+                    "Que la santidad y el testimonio personal del maestro son el empaque moral que valida el mensaje ante los niños.",
+                    "Que se debe enseñar únicamente a quienes tengan títulos académicos en teología."
+                ],
+                correctIndex: 1,
+                feedback: "<strong>¡Muy bien!</strong> Los niños son los detectores de hipocresía más agudos. El testimonio íntegro del maestro es el respaldo moral que permite que la verdad atraviese la bruma de la duda."
+            },
+            {
+                phase: "Fase 3: Instrucción desde la Niñez",
+                title: "Sabio para la Salvación",
+                question: "¿Por qué la instrucción 'desde la infancia' (2 Timoteo 3:15) es una labor de guerra espiritual y no una mera guardería?",
+                options: [
+                    "Porque otorga al niño un mapa y una base de sabiduría (*sabio para la salvación*) antes de que el mundo intente confundirlo.",
+                    "Porque ayuda a mantener a los niños entretenidos y tranquilos para que no hagan ruido en el culto de adultos.",
+                    "Porque les permite competir con otros niños en memorización de datos sin importar su corazón."
+                ],
+                correctIndex: 0,
+                feedback: "<strong>¡Excelente comprensión!</strong> Instruir a un niño no es entretenerlo durante una hora; es proporcionarle el marco ético, espiritual y salvífico que disipa la niebla de la mentira para toda su vida."
+            }
+        ];
+
+        function startGame() {
+            playSound('click');
+            score = 0;
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+
+            document.getElementById('globalScore').textContent = '0 pts';
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function updateProgressBar() {
+            const percentage = ((currentQuestionIndex) / podcastQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+        }
+
+        function loadQuestion() {
+            hideFeedback();
+            updateProgressBar();
+
+            const q = podcastQuestions[currentQuestionIndex];
+            document.getElementById('stageBadge').textContent = `Pregunta ${currentQuestionIndex + 1}/${podcastQuestions.length}`;
+            document.getElementById('stageTitle').textContent = q.phase;
+            document.getElementById('questionCounter').textContent = q.title;
+
+            const content = document.getElementById('dynamicContent');
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2 text-gold-400 text-xs uppercase tracking-wider font-bold">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>${q.phase}</span>
+                    </div>
+                    <h3 class="text-white font-bold text-base sm:text-lg leading-snug">
+                        ${q.question}
+                    </h3>
+                    <div class="space-y-3 pt-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="checkAnswer(${idx})" class="w-full p-4 bg-navy-800 hover:bg-slate-700 border border-slate-700 hover:border-gold-500/50 text-left rounded-xl text-xs sm:text-sm font-medium transition flex items-center justify-between group">
+                                <span class="pr-3 leading-relaxed">${opt}</span>
+                                <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-gold-400 transition flex-shrink-0 text-xs"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(selectedIndex) {
+            playSound('click');
+            const q = podcastQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            if (isCorrect) {
+                score += 250;
+                correctAnswers++;
+                playSound('correct');
+                showFeedback(true, q.feedback);
+            } else {
+                playSound('wrong');
+                showFeedback(false, q.feedback);
+            }
+            document.getElementById('globalScore').textContent = `${score} pts`;
+        }
+
+        function showFeedback(isCorrect, text) {
+            const box = document.getElementById('feedbackBox');
+            const header = document.getElementById('feedbackHeader');
+            const feedbackText = document.getElementById('feedbackText');
+
+            box.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500/50', 'bg-rose-950/80', 'border-rose-500/50');
+
+            if (isCorrect) {
+                box.classList.add('bg-emerald-950/80', 'border-emerald-500/50');
+                header.className = 'flex items-center space-x-2 font-bold text-base text-emerald-400';
+                header.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>¡Respuesta Correcta! (+250 pts)</span>`;
+            } else {
+                box.classList.add('bg-rose-950/80', 'border-rose-500/50');
+                header.className = 'flex items-center space-x-2 font-bold text-base text-rose-400';
+                header.innerHTML = `<i class="fa-solid fa-circle-xmark"></i><span>Revisión del Podcast</span>`;
+            }
+
+            feedbackText.innerHTML = text;
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function hideFeedback() {
+            document.getElementById('feedbackBox').classList.add('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < podcastQuestions.length) {
+                loadQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            document.getElementById('progressBar').style.width = '100%';
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('finalScoreDisplay').textContent = `${score} pts`;
+            const accuracy = Math.round((correctAnswers / podcastQuestions.length) * 100) || 0;
+            document.getElementById('accuracyBadge').textContent = `Precisión: ${accuracy}% (${correctAnswers}/${podcastQuestions.length})`;
+
+            const msg = document.getElementById('masteryMessage');
+            if (accuracy >= 80) {
+                msg.innerHTML = "<strong>¡Excelente Preparación Pre-Clase!</strong> Has comprendido la visión de Spurgeon: el remedio antiguo de la Escritura, la regla de la simplicidad y la seriedad de instruir desde la niñez. ¡Estás listo para ingresar a la Clase 1!";
+            } else if (accuracy >= 50) {
+                msg.innerHTML = "<strong>¡Buen Trabajo de Escucha!</strong> Tienes claridad sobre la mayoría de los conceptos. Te recomendamos volver a repasar la analogía médica del remedio antiguo y los 3 pilares antes de la clase sincrónica.";
+            } else {
+                msg.innerHTML = "<strong>Repaso Recomendado:</strong> Te sugerimos escuchar nuevamente el podcast sobre el sermón N° 1866 de Spurgeon para afianzar la diferencia entre entretener e instruir seriamente en la Palabra.";
+            }
+        }
+    </script>
+</body>
+</html>
